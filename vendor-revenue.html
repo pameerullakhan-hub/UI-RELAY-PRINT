@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Relay Print - Vendor Revenue</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#faf9fd",
+            "surface": "#faf9fd",
+            "surface-container": "#efedf1",
+            "tertiary": "#8e1c4f",
+            "primary-fixed-dim": "#84d3de",
+            "surface-dim": "#dbd9dd",
+            "on-error": "#ffffff",
+            "on-primary": "#ffffff",
+            "surface-container-highest": "#e3e2e6",
+            "inverse-surface": "#2f3033",
+            "on-secondary-fixed": "#1c1c14",
+            "on-tertiary-fixed-variant": "#87164a",
+            "on-background": "#1a1b1e",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#ffb0c8",
+            "inverse-primary": "#84d3de",
+            "surface-tint": "#006972",
+            "surface-bright": "#faf9fd",
+            "secondary-fixed-dim": "#cac7ba",
+            "on-primary-fixed-variant": "#004f56",
+            "on-surface-variant": "#3f494a",
+            "surface-variant": "#e3e2e6",
+            "on-secondary-fixed-variant": "#48473d",
+            "on-primary-fixed": "#001f23",
+            "outline-variant": "#bec8ca",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#a0effa",
+            "secondary": "#605f54",
+            "on-primary-container": "#9fedf9",
+            "inverse-on-surface": "#f1f0f4",
+            "error": "#ba1a1a",
+            "on-surface": "#1a1b1e",
+            "surface-container-low": "#f4f3f7",
+            "outline": "#6f797a",
+            "secondary-fixed": "#e6e2d5",
+            "primary": "#00545c",
+            "on-tertiary-fixed": "#3e001d",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#0c6e78",
+            "tertiary-container": "#ad3667",
+            "on-error-container": "#93000a",
+            "on-tertiary-container": "#ffd6e0",
+            "secondary-container": "#e3e0d2",
+            "tertiary-fixed": "#ffd9e2",
+            "on-secondary-container": "#656358",
+            "surface-container-high": "#e9e7eb",
+            "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "section-margin": "48px",
+            "gutter": "32px",
+            "container-max-width": "1140px",
+            "sidebar-width": "220px",
+            "sidebar-collapsed-width": "72px",
+            "card-padding": "24px",
+            "stack-gap": "12px"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-mono": ["JetBrains Mono"],
+            "button": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "label-mono": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "400"}],
+            "button": ["15px", {"lineHeight": "20px", "fontWeight": "500"}],
+            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F3F2EE;
+      color: #1F2023;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-shadow {
+      box-shadow: 0px 4px 12px rgba(12, 110, 120, 0.05);
+    }
+    .sidebar-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .sidebar-scroll::-webkit-scrollbar-thumb {
+      background: #E5E4DE;
+      border-radius: 10px;
+    }
+    #sidebar {
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #main-content {
+      transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .sidebar-collapsed {
+      width: 72px !important;
+    }
+    .main-expanded {
+      margin-left: 72px !important;
+    }
+    .sidebar-collapsed .nav-text,
+    .sidebar-collapsed .logo-subtitle,
+    .sidebar-collapsed .user-details {
+      display: none;
+    }
+    .sidebar-collapsed .logo-title {
+      font-size: 14px;
+    }
+    .sidebar-collapsed .nav-item {
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+    }
+  </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+  <!-- SideNavBar -->
+  <nav class="w-[220px] h-screen fixed left-0 top-0 bg-[#FAFAF9] border-r border-[#E5E4DE] flex flex-col py-6 px-4 z-50 overflow-y-auto sidebar-scroll" id="sidebar">
+    <div class="mb-10 px-4 flex items-center justify-between relative">
+      <div class="overflow-hidden">
+        <h1 class="logo-title font-headline-sm text-headline-sm font-semibold text-primary transition-all">Relay Print</h1>
+        <p class="logo-subtitle text-[11px] uppercase tracking-widest text-secondary mt-1 font-medium whitespace-nowrap">Management Console</p>
+      </div>
+      <button class="absolute -right-2 top-0 bg-white border border-[#E5E4DE] rounded-full p-1 shadow-sm hover:text-primary transition-colors z-10" id="sidebar-toggle">
+        <span class="material-symbols-outlined text-[18px]" id="toggle-icon">chevron_left</span>
+      </button>
+    </div>
+    <div class="space-y-1 flex-grow">
+      <!-- Dashboard -->
+      <a class="nav-item flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="dashboard.html">
+        <span class="material-symbols-outlined text-[20px]">dashboard</span>
+        <span class="nav-text font-medium">Dashboard</span>
+      </a>
+      <!-- Revenue -->
+      <a class="nav-item flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="revenue.html">
+        <span class="material-symbols-outlined text-[20px]">payments</span>
+        <span class="nav-text font-medium">Revenue</span>
+      </a>
+      <!-- Vendor Revenue (ACTIVE) -->
+      <a class="nav-item flex items-center gap-3 px-4 py-2 text-primary bg-primary-container/10 rounded-lg border-l-4 border-primary transition-all opacity-90" href="vendor-revenue.html">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+        <span class="nav-text font-semibold">Vendor Revenue</span>
+      </a>
+      <!-- Products -->
+      <a class="nav-item flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="products.html">
+        <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+        <span class="nav-text font-medium">Products</span>
+      </a>
+      <!-- Templates -->
+      <a class="nav-item flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="templates.html">
+        <span class="material-symbols-outlined text-[20px]">description</span>
+        <span class="nav-text font-medium">Templates</span>
+      </a>
+      <!-- Customers -->
+      <a class="nav-item flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="customers.html">
+        <span class="material-symbols-outlined text-[20px]">group</span>
+        <span class="nav-text font-medium">Customers</span>
+      </a>
+      <!-- Reviews -->
+      <a class="nav-item flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="reviews.html">
+        <span class="material-symbols-outlined text-[20px]">rate_review</span>
+        <span class="nav-text font-medium">Reviews</span>
+      </a>
+      <!-- Bulk Quote -->
+      <a class="nav-item flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="bulk-quote.html">
+        <span class="material-symbols-outlined text-[20px]">request_quote</span>
+        <span class="nav-text font-medium">Bulk Quote</span>
+      </a>
+      <!-- Teams -->
+      <a class="nav-item flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="teams.html">
+        <span class="material-symbols-outlined text-[20px]">badge</span>
+        <span class="nav-text font-medium">Teams</span>
+      </a>
+      <!-- Blogs & Marketing -->
+      <a class="nav-item flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="blogs-marketing.html">
+        <span class="material-symbols-outlined text-[20px]">campaign</span>
+        <span class="nav-text font-medium">Blogs &amp; Marketing</span>
+      </a>
+    </div>
+    <div class="mt-auto pt-6 border-t border-[#E5E4DE] px-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-primary-container flex-shrink-0 flex items-center justify-center text-white text-[12px] font-bold">JD</div>
+        <div class="user-details overflow-hidden">
+          <p class="text-sm font-semibold truncate">Admin User</p>
+          <p class="text-[10px] text-secondary truncate">jane.doe@portal.com</p>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="ml-[220px] min-h-screen flex flex-col" id="main-content">
+    <!-- TopAppBar -->
+    <header class="h-16 flex justify-between items-center px-gutter bg-[#FAFAF9] border-b border-[#E5E4DE]">
+      <div class="flex items-center gap-4 w-1/2">
+        <div class="relative w-full max-w-md">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+          <input id="vendor-search-input" class="w-full bg-[#F3F2EE] border-none rounded-lg py-2 pl-10 pr-4 focus:ring-2 focus:ring-primary/20 text-body-sm transition-all outline-none" placeholder="Search vendor name, category, or ID..." type="text"/>
+        </div>
+      </div>
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-4">
+          <button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors relative">
+            notifications
+            <span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border-2 border-[#FAFAF9]"></span>
+          </button>
+          <button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">settings</button>
+          <div class="w-8 h-8 rounded-full overflow-hidden bg-surface-variant flex items-center justify-center text-primary font-bold text-xs">
+            AD
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Canvas Content -->
+    <div class="p-gutter max-w-screen-xl mx-auto w-full space-y-10 pb-20">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+        <div>
+          <span class="font-label-mono text-label-mono text-secondary uppercase tracking-widest">Fulfillment Partners</span>
+          <h2 class="font-headline-lg text-headline-lg text-on-background mt-1">Vendor Revenue &amp; Ledger</h2>
+          <p class="text-body-md text-secondary mt-1">Manage vendor payouts, commission tiers, and transaction settlements.</p>
+        </div>
+        <div class="flex gap-3">
+          <button class="px-6 py-2.5 rounded-lg border border-[#E5E4DE] bg-white text-secondary font-button flex items-center gap-2 hover:bg-surface-container transition-all" onclick="alert('Exporting Vendor Payout Ledger (CSV)...')">
+            <span class="material-symbols-outlined text-[18px]">download</span>
+            Export Ledger
+          </button>
+          <button class="px-6 py-2.5 rounded-lg bg-primary text-white font-button shadow-sm hover:opacity-90 transition-all" onclick="alert('Batch Payout initiative triggered!')">
+            Process Batch Payout
+          </button>
+        </div>
+      </div>
+
+      <!-- Overview Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="bg-[#FAFAF9] rounded-xl border border-[#E5E4DE] p-card-padding custom-shadow">
+          <div class="flex justify-between items-start">
+            <span class="font-label-mono text-label-mono text-secondary uppercase tracking-widest">Total Vendor Earnings</span>
+            <div class="p-2 bg-primary-container/10 rounded-lg text-primary">
+              <span class="material-symbols-outlined text-[20px]">payments</span>
+            </div>
+          </div>
+          <p class="text-headline-md font-bold text-on-background mt-3">$85,710.00</p>
+          <span class="text-xs font-semibold text-[#2E7D5C] mt-2 inline-block">+14.2% this month</span>
+        </div>
+
+        <div class="bg-[#FAFAF9] rounded-xl border border-[#E5E4DE] p-card-padding custom-shadow">
+          <div class="flex justify-between items-start">
+            <span class="font-label-mono text-label-mono text-secondary uppercase tracking-widest">Active Vendors</span>
+            <div class="p-2 bg-secondary/10 rounded-lg text-secondary">
+              <span class="material-symbols-outlined text-[20px]">storefront</span>
+            </div>
+          </div>
+          <p class="text-headline-md font-bold text-on-background mt-3">48</p>
+          <span class="text-xs font-medium text-secondary mt-2 inline-block">Across 6 regional hubs</span>
+        </div>
+
+        <div class="bg-[#FAFAF9] rounded-xl border border-[#E5E4DE] p-card-padding custom-shadow">
+          <div class="flex justify-between items-start">
+            <span class="font-label-mono text-label-mono text-secondary uppercase tracking-widest">Platform Commission</span>
+            <div class="p-2 bg-tertiary/10 rounded-lg text-tertiary">
+              <span class="material-symbols-outlined text-[20px]">pie_chart</span>
+            </div>
+          </div>
+          <p class="text-headline-md font-bold text-on-background mt-3">$35,712.50</p>
+          <span class="text-xs font-semibold text-primary mt-2 inline-block">Avg 25% take-rate</span>
+        </div>
+
+        <div class="bg-[#FAFAF9] rounded-xl border border-[#E5E4DE] p-card-padding custom-shadow">
+          <div class="flex justify-between items-start">
+            <span class="font-label-mono text-label-mono text-secondary uppercase tracking-widest">Pending Payouts</span>
+            <div class="p-2 bg-[#B23A6B]/10 rounded-lg text-[#B23A6B]">
+              <span class="material-symbols-outlined text-[20px]">pending</span>
+            </div>
+          </div>
+          <p class="text-headline-md font-bold text-[#B23A6B] mt-3">$12,450.00</p>
+          <span class="text-xs font-medium text-secondary mt-2 inline-block">Next cycle: Friday</span>
+        </div>
+      </div>
+
+      <!-- Main Vendor Ledger Table -->
+      <div class="bg-white border border-[#E5E4DE] rounded-xl overflow-hidden custom-shadow">
+        <div class="p-6 border-b border-[#E5E4DE] flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div>
+            <h3 class="font-headline-sm text-headline-sm">Vendor Performance Ledger</h3>
+            <p class="text-secondary text-body-sm">Track gross print orders, fulfillment costs, and net platform margins.</p>
+          </div>
+          <div class="flex gap-2">
+            <button class="filter-btn px-4 py-1.5 rounded-full bg-primary-container text-xs font-medium text-white shadow-sm" data-filter="all">All Vendors</button>
+            <button class="filter-btn px-4 py-1.5 rounded-full bg-surface-container-high text-xs font-medium text-on-surface-variant hover:bg-surface-container-highest transition-colors" data-filter="settled">Settled</button>
+            <button class="filter-btn px-4 py-1.5 rounded-full bg-surface-container-high text-xs font-medium text-on-surface-variant hover:bg-surface-container-highest transition-colors" data-filter="pending">Pending</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse" id="vendor-table">
+            <thead>
+              <tr class="bg-[#F3F2EE] border-b border-[#E5E4DE]">
+                <th class="px-6 py-4 text-label-mono text-secondary uppercase font-medium">Vendor Partner</th>
+                <th class="px-6 py-4 text-label-mono text-secondary uppercase font-medium">Category</th>
+                <th class="px-6 py-4 text-label-mono text-secondary uppercase font-medium">Orders</th>
+                <th class="px-6 py-4 text-label-mono text-secondary uppercase font-medium">Gross Revenue</th>
+                <th class="px-6 py-4 text-label-mono text-secondary uppercase font-medium">Vendor Share (75%)</th>
+                <th class="px-6 py-4 text-label-mono text-secondary uppercase font-medium text-right">Payout Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#F3F2EE]">
+              <tr class="vendor-row hover:bg-[#FAFAF9] transition-colors" data-status="settled">
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded bg-[#605f54]/10 flex items-center justify-center text-xs font-bold text-secondary">AM</div>
+                    <div>
+                      <p class="font-medium text-on-background">Apex Manufacturing</p>
+                      <p class="text-xs text-secondary">ID: #VND-1049</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 text-body-sm text-secondary">Apparel &amp; Screenprint</td>
+                <td class="px-6 py-4 font-label-mono">142</td>
+                <td class="px-6 py-4 font-bold text-on-background">$38,200.00</td>
+                <td class="px-6 py-4 font-semibold text-[#0C6E78]">$28,650.00</td>
+                <td class="px-6 py-4 text-right">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2E7D5C]/10 text-[#2E7D5C] text-xs font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#2E7D5C]"></span> Settled
+                  </span>
+                </td>
+              </tr>
+              <tr class="vendor-row hover:bg-[#FAFAF9] transition-colors" data-status="pending">
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded bg-[#0C6E78]/10 flex items-center justify-center text-xs font-bold text-primary">SC</div>
+                    <div>
+                      <p class="font-medium text-on-background">Solaris Creative</p>
+                      <p class="text-xs text-secondary">ID: #VND-2011</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 text-body-sm text-secondary">Large Format &amp; Banners</td>
+                <td class="px-6 py-4 font-label-mono">89</td>
+                <td class="px-6 py-4 font-bold text-on-background">$24,500.00</td>
+                <td class="px-6 py-4 font-semibold text-[#0C6E78]">$18,375.00</td>
+                <td class="px-6 py-4 text-right">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#605f54]/10 text-[#605f54] text-xs font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#605f54]"></span> Pending
+                  </span>
+                </td>
+              </tr>
+              <tr class="vendor-row hover:bg-[#FAFAF9] transition-colors" data-status="settled">
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded bg-[#8e1c4f]/10 flex items-center justify-center text-xs font-bold text-tertiary">PP</div>
+                    <div>
+                      <p class="font-medium text-on-background">Precision Paper Co.</p>
+                      <p class="text-xs text-secondary">ID: #VND-3088</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 text-body-sm text-secondary">Stationery &amp; Cards</td>
+                <td class="px-6 py-4 font-label-mono">210</td>
+                <td class="px-6 py-4 font-bold text-on-background">$19,400.00</td>
+                <td class="px-6 py-4 font-semibold text-[#0C6E78]">$14,550.00</td>
+                <td class="px-6 py-4 text-right">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2E7D5C]/10 text-[#2E7D5C] text-xs font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#2E7D5C]"></span> Settled
+                  </span>
+                </td>
+              </tr>
+              <tr class="vendor-row hover:bg-[#FAFAF9] transition-colors" data-status="pending">
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded bg-primary-container/10 flex items-center justify-center text-xs font-bold text-primary">VP</div>
+                    <div>
+                      <p class="font-medium text-on-background">Vanguard Packaging</p>
+                      <p class="text-xs text-secondary">ID: #VND-4102</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 text-body-sm text-secondary">Custom Boxes &amp; Mailers</td>
+                <td class="px-6 py-4 font-label-mono">64</td>
+                <td class="px-6 py-4 font-bold text-on-background">$16,600.00</td>
+                <td class="px-6 py-4 font-semibold text-[#0C6E78]">$12,450.00</td>
+                <td class="px-6 py-4 text-right">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#605f54]/10 text-[#605f54] text-xs font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#605f54]"></span> Pending
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="px-6 py-4 bg-[#F3F2EE]/50 flex items-center justify-between">
+          <span class="text-body-sm text-secondary">Showing 4 of 48 active vendor partners</span>
+          <div class="flex gap-2">
+            <button class="px-3 py-1 bg-white border border-[#E5E4DE] rounded text-body-sm hover:bg-[#FAFAF9]">Previous</button>
+            <button class="px-3 py-1 bg-white border border-[#E5E4DE] rounded text-body-sm hover:bg-[#FAFAF9]">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    const sidebar = document.getElementById('sidebar');
+    const mainContent = document.getElementById('main-content');
+    const toggleIcon = document.getElementById('toggle-icon');
+
+    sidebarToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('sidebar-collapsed');
+      mainContent.classList.toggle('main-expanded');
+      
+      if (sidebar.classList.contains('sidebar-collapsed')) {
+        toggleIcon.innerText = 'chevron_right';
+      } else {
+        toggleIcon.innerText = 'chevron_left';
+      }
+    });
+
+    const searchInput = document.getElementById('vendor-search-input');
+    const rows = document.querySelectorAll('.vendor-row');
+
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase();
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(term) ? '' : 'none';
+      });
+    });
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.className = 'filter-btn px-4 py-1.5 rounded-full bg-surface-container-high text-xs font-medium text-on-surface-variant hover:bg-surface-container-highest transition-colors';
+        });
+        btn.className = 'filter-btn px-4 py-1.5 rounded-full bg-primary-container text-xs font-medium text-white shadow-sm';
+        
+        const filter = btn.getAttribute('data-filter');
+        rows.forEach(row => {
+          if (filter === 'all') {
+            row.style.display = '';
+          } else {
+            row.style.display = row.getAttribute('data-status') === filter ? '' : 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

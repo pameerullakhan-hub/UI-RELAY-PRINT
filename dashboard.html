@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Relay Print - Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#faf9fd",
+            "surface": "#faf9fd",
+            "surface-container": "#efedf1",
+            "tertiary": "#8e1c4f",
+            "primary-fixed-dim": "#84d3de",
+            "surface-dim": "#dbd9dd",
+            "on-error": "#ffffff",
+            "on-primary": "#ffffff",
+            "surface-container-highest": "#e3e2e6",
+            "inverse-surface": "#2f3033",
+            "on-secondary-fixed": "#1c1c14",
+            "on-tertiary-fixed-variant": "#87164a",
+            "on-background": "#1a1b1e",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#ffb0c8",
+            "inverse-primary": "#84d3de",
+            "surface-tint": "#006972",
+            "surface-bright": "#faf9fd",
+            "secondary-fixed-dim": "#cac7ba",
+            "on-primary-fixed-variant": "#004f56",
+            "on-surface-variant": "#3f494a",
+            "surface-variant": "#e3e2e6",
+            "on-secondary-fixed-variant": "#48473d",
+            "on-primary-fixed": "#001f23",
+            "outline-variant": "#bec8ca",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#a0effa",
+            "secondary": "#605f54",
+            "on-primary-container": "#9fedf9",
+            "inverse-on-surface": "#f1f0f4",
+            "error": "#ba1a1a",
+            "on-surface": "#1a1b1e",
+            "surface-container-low": "#f4f3f7",
+            "outline": "#6f797a",
+            "secondary-fixed": "#e6e2d5",
+            "primary": "#00545c",
+            "on-tertiary-fixed": "#3e001d",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#0c6e78",
+            "tertiary-container": "#ad3667",
+            "on-error-container": "#93000a",
+            "on-tertiary-container": "#ffd6e0",
+            "secondary-container": "#e3e0d2",
+            "tertiary-fixed": "#ffd9e2",
+            "on-secondary-container": "#656358",
+            "surface-container-high": "#e9e7eb",
+            "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "section-margin": "48px",
+            "gutter": "32px",
+            "container-max-width": "1140px",
+            "sidebar-width": "220px",
+            "sidebar-collapsed-width": "72px",
+            "card-padding": "24px",
+            "stack-gap": "12px"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-mono": ["JetBrains Mono"],
+            "button": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "label-mono": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "400"}],
+            "button": ["15px", {"lineHeight": "20px", "fontWeight": "500"}],
+            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F3F2EE;
+      color: #1F2023;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+    }
+    .sidebar-bg { background-color: #FAFAF9; }
+    .card-bg { background-color: #FAFAF9; }
+    .border-soft { border-color: #E5E4DE; }
+    .teal-accent { color: #0C6E78; }
+    .bg-teal-accent { background-color: #0C6E78; }
+    
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .chart-container {
+      height: 300px;
+      width: 100%;
+    }
+    
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #E5E4DE; border-radius: 10px; }
+    
+    .active-interaction:active { transform: scale(0.95); transition: transform 0.1s; }
+
+    /* Sidebar Transition Logic */
+    #sidebar {
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #main-content {
+      transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .sidebar-item-text {
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    .collapsed .sidebar-item-text,
+    .collapsed .sidebar-brand-text,
+    .collapsed .sidebar-user-text,
+    .collapsed .sidebar-section-label {
+      opacity: 0;
+      visibility: hidden;
+      width: 0;
+      display: none;
+    }
+    .collapsed .sidebar-item {
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .collapsed .sidebar-brand-container {
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .collapsed .sidebar-user-container {
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .rotate-180 {
+      transform: rotate(180deg);
+    }
+    .toggle-btn-transition {
+      transition: transform 0.3s ease;
+    }
+  </style>
+</head>
+<body class="font-body-md text-body-md antialiased">
+  <!-- SideNavBar -->
+  <aside class="w-[220px] h-screen fixed left-0 top-0 border-r border-outline-variant sidebar-bg flex flex-col py-6 px-4 z-50 overflow-hidden" id="sidebar">
+    <div class="mb-10 px-4 flex items-center justify-between sidebar-brand-container">
+      <div class="sidebar-brand-text overflow-hidden">
+        <h1 class="font-headline-sm text-headline-sm font-semibold text-primary whitespace-nowrap">Relay Print</h1>
+        <p class="text-xs text-secondary opacity-70 tracking-wider uppercase mt-1 whitespace-nowrap">Console</p>
+      </div>
+      <button class="toggle-btn-transition w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface-variant" id="toggle-sidebar">
+        <span class="material-symbols-outlined text-xl" data-icon="chevron_left">chevron_left</span>
+      </button>
+    </div>
+    <nav class="flex-1 space-y-1">
+      <!-- Active Tab: Dashboard -->
+      <a class="sidebar-item flex items-center gap-3 px-4 py-2 text-primary bg-primary-container/10 rounded-lg border-l-4 border-primary opacity-90 transition-all duration-200" href="dashboard.html" title="Dashboard">
+        <span class="material-symbols-outlined shrink-0" data-icon="dashboard">dashboard</span>
+        <span class="sidebar-item-text font-medium whitespace-nowrap">Dashboard</span>
+      </a>
+      <a class="sidebar-item flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="revenue.html" title="Revenue">
+        <span class="material-symbols-outlined shrink-0" data-icon="payments">payments</span>
+        <span class="sidebar-item-text whitespace-nowrap">Revenue</span>
+      </a>
+      <a class="sidebar-item flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="vendor-revenue.html" title="Vendor Revenue">
+        <span class="material-symbols-outlined shrink-0" data-icon="account_balance_wallet">account_balance_wallet</span>
+        <span class="sidebar-item-text whitespace-nowrap">Vendor Revenue</span>
+      </a>
+      <a class="sidebar-item flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="products.html" title="Products">
+        <span class="material-symbols-outlined shrink-0" data-icon="inventory_2">inventory_2</span>
+        <span class="sidebar-item-text whitespace-nowrap">Products</span>
+      </a>
+      <a class="sidebar-item flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="customers.html" title="Customers">
+        <span class="material-symbols-outlined shrink-0" data-icon="group">group</span>
+        <span class="sidebar-item-text whitespace-nowrap">Customers</span>
+      </a>
+      <a class="sidebar-item flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="reviews.html" title="Reviews">
+        <span class="material-symbols-outlined shrink-0" data-icon="rate_review">rate_review</span>
+        <span class="sidebar-item-text whitespace-nowrap">Reviews</span>
+      </a>
+      <a class="sidebar-item flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="bulk-quote.html" title="Bulk Quote">
+        <span class="material-symbols-outlined shrink-0" data-icon="request_quote">request_quote</span>
+        <span class="sidebar-item-text whitespace-nowrap">Bulk Quote</span>
+      </a>
+      <div class="sidebar-section-label pt-8 pb-2 px-4 text-[11px] font-bold text-secondary-fixed-dim uppercase tracking-widest opacity-60">Operations</div>
+      <a class="sidebar-item flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="templates.html" title="Templates">
+        <span class="material-symbols-outlined shrink-0" data-icon="description">description</span>
+        <span class="sidebar-item-text whitespace-nowrap">Templates</span>
+      </a>
+      <a class="sidebar-item flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="teams.html" title="Teams">
+        <span class="material-symbols-outlined shrink-0" data-icon="badge">badge</span>
+        <span class="sidebar-item-text whitespace-nowrap">Teams</span>
+      </a>
+      <a class="sidebar-item flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors" href="blogs-marketing.html" title="Blogs &amp; Marketing">
+        <span class="material-symbols-outlined shrink-0" data-icon="campaign">campaign</span>
+        <span class="sidebar-item-text whitespace-nowrap">Blogs &amp; Marketing</span>
+      </a>
+    </nav>
+    <div class="mt-auto px-4 pt-6 border-t border-soft sidebar-user-container">
+      <div class="flex items-center gap-3 group cursor-pointer">
+        <div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-white text-[12px] font-bold shrink-0">
+          AD
+        </div>
+        <div class="sidebar-user-text flex-1 overflow-hidden">
+          <p class="text-sm font-semibold truncate">Admin User</p>
+          <p class="text-[10px] text-secondary truncate">Owner</p>
+        </div>
+        <span class="sidebar-user-text material-symbols-outlined text-sm text-secondary shrink-0" data-icon="logout">logout</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="ml-[220px] min-h-screen flex flex-col" id="main-content">
+    <!-- TopAppBar -->
+    <header class="flex justify-between items-center px-gutter h-16 w-full sticky top-0 z-40 bg-surface/80 backdrop-blur-md">
+      <div class="flex items-center flex-1 max-w-xl">
+        <div class="relative w-full">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/50" data-icon="search">search</span>
+          <input class="w-full bg-surface-container-low border border-soft rounded-full py-1.5 pl-10 pr-4 text-sm focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/20 transition-all" placeholder="Search data, orders, customers..." type="text"/>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 ml-gutter">
+        <button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary transition-colors active-interaction">
+          <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+        </button>
+        <button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary transition-colors active-interaction">
+          <span class="material-symbols-outlined" data-icon="settings">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Canvas Area -->
+    <div class="flex-1 px-gutter py-12 max-w-[1200px] mx-auto w-full">
+      <!-- Section 1: Greeting & Key Metrics -->
+      <section class="mb-section-margin">
+        <div class="mb-10">
+          <h2 class="font-headline-lg text-headline-lg text-on-surface">Good morning, Alex</h2>
+          <p class="text-body-lg text-secondary mt-1">Here’s what’s happening with your business today.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+          <!-- Metric Card 1 -->
+          <div class="card-bg p-card-padding rounded-xl border border-soft hover:shadow-sm transition-shadow">
+            <span class="font-label-mono text-label-mono text-secondary uppercase tracking-widest">Revenue this month</span>
+            <div class="mt-4 flex items-baseline gap-2">
+              <span class="font-headline-md text-headline-md text-on-surface">$42,850</span>
+              <span class="text-sm font-medium text-[#2E7D5C]">+12%</span>
+            </div>
+          </div>
+          <!-- Metric Card 2 -->
+          <div class="card-bg p-card-padding rounded-xl border border-soft hover:shadow-sm transition-shadow">
+            <span class="font-label-mono text-label-mono text-secondary uppercase tracking-widest">Orders in progress</span>
+            <div class="mt-4">
+              <span class="font-headline-md text-headline-md text-on-surface">184</span>
+            </div>
+          </div>
+          <!-- Metric Card 3 -->
+          <div class="card-bg p-card-padding rounded-xl border border-soft hover:shadow-sm transition-shadow">
+            <span class="font-label-mono text-label-mono text-secondary uppercase tracking-widest">Orders needing a look</span>
+            <div class="mt-4 flex items-baseline gap-2">
+              <span class="font-headline-md text-headline-md text-[#B23A6B]">7</span>
+              <span class="text-sm text-secondary opacity-60">Action required</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Revenue Chart -->
+      <section class="mb-section-margin">
+        <div class="flex justify-between items-end mb-6">
+          <div>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">Revenue Growth</h3>
+            <p class="text-body-sm text-secondary">Performance over the last 30 days</p>
+          </div>
+          <div class="flex gap-2">
+            <button class="px-4 py-1.5 rounded-full bg-surface-container-high text-xs font-medium text-on-surface-variant hover:bg-surface-container-highest transition-colors">Daily</button>
+            <button class="px-4 py-1.5 rounded-full bg-primary-container text-xs font-medium text-white shadow-sm">Monthly</button>
+          </div>
+        </div>
+        <div class="card-bg border border-soft rounded-xl p-card-padding">
+          <div class="chart-container relative overflow-hidden">
+            <svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 300">
+              <defs>
+                <lineargradient id="chartGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+                  <stop offset="0%" style="stop-color:#0C6E78;stop-opacity:0.1"></stop>
+                  <stop offset="100%" style="stop-color:#0C6E78;stop-opacity:0"></stop>
+                </lineargradient>
+              </defs>
+              <line stroke="#E5E4DE" stroke-dasharray="4" stroke-width="1" x1="0" x2="1000" y1="50" y2="50"></line>
+              <line stroke="#E5E4DE" stroke-dasharray="4" stroke-width="1" x1="0" x2="1000" y1="150" y2="150"></line>
+              <line stroke="#E5E4DE" stroke-dasharray="4" stroke-width="1" x1="0" x2="1000" y1="250" y2="250"></line>
+              <path d="M0,280 L50,260 L150,270 L250,210 L350,230 L450,150 L550,180 L650,120 L750,140 L850,80 L950,100 L1000,90 V300 H0 Z" fill="url(#chartGradient)"></path>
+              <path d="M0,280 L50,260 L150,270 L250,210 L350,230 L450,150 L550,180 L650,120 L750,140 L850,80 L950,100 L1000,90" fill="none" stroke="#0C6E78" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+              <circle cx="850" cy="80" fill="#0C6E78" r="5"></circle>
+              <circle cx="850" cy="80" fill="#0C6E78" fill-opacity="0.2" r="10"></circle>
+            </svg>
+            <div class="flex justify-between mt-4 font-label-mono text-[10px] text-secondary uppercase tracking-widest px-2">
+              <span>Week 01</span>
+              <span>Week 02</span>
+              <span>Week 03</span>
+              <span>Week 04</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Worth a look today -->
+      <section>
+        <h3 class="font-headline-sm text-headline-sm text-on-surface mb-6">Worth a look today</h3>
+        <div class="space-y-4">
+          <div class="flex items-start gap-5 p-5 card-bg border border-soft rounded-xl hover:border-primary-container/30 transition-all cursor-pointer">
+            <div class="w-10 h-10 rounded-full bg-primary-container/5 flex items-center justify-center text-primary shrink-0">
+              <span class="material-symbols-outlined" data-icon="rate_review">rate_review</span>
+            </div>
+            <div class="flex-1">
+              <p class="text-body-md text-on-surface leading-relaxed">3 product reviews are waiting for your approval before going live.</p>
+              <button class="mt-2 text-xs font-semibold text-primary hover:underline">Review now</button>
+            </div>
+          </div>
+          <div class="flex items-start gap-5 p-5 card-bg border border-soft rounded-xl hover:border-primary-container/30 transition-all cursor-pointer">
+            <div class="w-10 h-10 rounded-full bg-[#B23A6B]/5 flex items-center justify-center text-[#B23A6B] shrink-0">
+              <span class="material-symbols-outlined" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+            </div>
+            <div class="flex-1">
+              <p class="text-body-md text-on-surface leading-relaxed">Low stock alert: 5 items are below the threshold and may run out this week.</p>
+              <button class="mt-2 text-xs font-semibold text-[#B23A6B] hover:underline">Restock items</button>
+            </div>
+          </div>
+          <div class="flex items-start gap-5 p-5 card-bg border border-soft rounded-xl hover:border-primary-container/30 transition-all cursor-pointer">
+            <div class="w-10 h-10 rounded-full bg-[#2E7D5C]/5 flex items-center justify-center text-[#2E7D5C] shrink-0">
+              <span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+            </div>
+            <div class="flex-1">
+              <p class="text-body-md text-on-surface leading-relaxed">The vendor payouts for the previous quarter were processed successfully.</p>
+              <button class="mt-2 text-xs font-semibold text-[#2E7D5C] hover:underline">View report</button>
+            </div>
+          </div>
+          <div class="flex items-start gap-5 p-5 card-bg border border-soft rounded-xl hover:border-primary-container/30 transition-all cursor-pointer">
+            <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0">
+              <span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+            </div>
+            <div class="flex-1">
+              <p class="text-body-md text-on-surface leading-relaxed">A new blog post draft is ready for marketing review.</p>
+              <button class="mt-2 text-xs font-semibold text-secondary hover:underline">Open editor</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const mainContent = document.getElementById('main-content');
+    const toggleBtn = document.getElementById('toggle-sidebar');
+
+    let isCollapsed = false;
+
+    toggleBtn.addEventListener('click', () => {
+      isCollapsed = !isCollapsed;
+      
+      if (isCollapsed) {
+        sidebar.classList.add('collapsed');
+        sidebar.style.width = '72px';
+        mainContent.style.marginLeft = '72px';
+        toggleBtn.classList.add('rotate-180');
+      } else {
+        sidebar.classList.remove('collapsed');
+        sidebar.style.width = '220px';
+        mainContent.style.marginLeft = '220px';
+        toggleBtn.classList.remove('rotate-180');
+      }
+    });
+
+    // Interaction for cards
+    document.querySelectorAll('.card-bg').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.style.transform = 'translateY(-2px)';
+        card.style.transition = 'transform 0.2s ease-out';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'translateY(0)';
+      });
+    });
+  </script>
+</body>
+</html>
